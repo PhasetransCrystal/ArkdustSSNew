@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "counter_version": 1,
-  "source_commit": "783bdcac87a7a9b1d55b733821453ffce1196295",
+  "source_commit": "67ab482ff2f1ef7081a5ed681547c32633765c1c",
   "source_mode": "tracked-working-tree",
   "working_tree_modified": false,
   "counting_policy": {
@@ -31,17 +31,17 @@
     "exclude": []
   },
   "totals": {
-    "characters": 76464,
-    "raw_characters": 82966,
-    "files": 10
+    "characters": 78962,
+    "raw_characters": 85816,
+    "files": 12
   },
   "tree": {
     "type": "directory",
     "name": "世界观文档",
     "path": "",
-    "characters": 76464,
-    "raw_characters": 82966,
-    "files": 10,
+    "characters": 78962,
+    "raw_characters": 85816,
+    "files": 12,
     "children": [
       {
         "type": "directory",
@@ -56,16 +56,16 @@
         "type": "directory",
         "name": "设定",
         "path": "设定",
-        "characters": 65210,
-        "raw_characters": 71147,
-        "files": 9,
+        "characters": 67708,
+        "raw_characters": 73997,
+        "files": 11,
         "children": [
           {
             "type": "directory",
             "name": "休谟与深度",
             "path": "设定/休谟与深度",
-            "characters": 39912,
-            "raw_characters": 43890,
+            "characters": 39737,
+            "raw_characters": 43764,
             "files": 5,
             "children": [
               {
@@ -81,19 +81,19 @@
                 "type": "file",
                 "name": "本体与休谟学工具.md",
                 "path": "设定/休谟与深度/本体与休谟学工具.md",
-                "characters": 11269,
-                "raw_characters": 13277,
+                "characters": 10949,
+                "raw_characters": 13000,
                 "files": 1,
-                "sha256": "cb27328d2067a831c632214f519c3433845bb142630e57bcc1d02cafbd150c11"
+                "sha256": "8bd8a43baf866d5ce7df0af70fb4111723a04c9aa2cc04a0314340bab18390ff"
               },
               {
                 "type": "file",
                 "name": "本体与休谟学概论：休谟，深度，现实.md",
                 "path": "设定/休谟与深度/本体与休谟学概论：休谟，深度，现实.md",
-                "characters": 16120,
-                "raw_characters": 17484,
+                "characters": 16265,
+                "raw_characters": 17635,
                 "files": 1,
-                "sha256": "e2507def2864abd9f2068128e2451f3a0f0137a75e85d72fa27de41b6de4af8e"
+                "sha256": "e3b98ebbd3dd225913d5e4bc4a8535a94a0829ef5d7400c236191efab01fbbd5"
               },
               {
                 "type": "file",
@@ -119,18 +119,18 @@
             "type": "directory",
             "name": "六权柄",
             "path": "设定/六权柄",
-            "characters": 4010,
-            "raw_characters": 4218,
+            "characters": 4021,
+            "raw_characters": 4230,
             "files": 2,
             "children": [
               {
                 "type": "file",
                 "name": "余荫.md",
                 "path": "设定/六权柄/余荫.md",
-                "characters": 2376,
-                "raw_characters": 2472,
+                "characters": 2387,
+                "raw_characters": 2484,
                 "files": 1,
-                "sha256": "d8bc9fa37b3283577df9412501fe01c6a6dbae0c23a586de4657245d64bc2dbd"
+                "sha256": "1738b82840ae40edc2a66962a5488d0bfe88b4d8d2ac042dc7380fbb8ea13ea2"
               },
               {
                 "type": "file",
@@ -159,6 +159,44 @@
                 "raw_characters": 21397,
                 "files": 1,
                 "sha256": "fa11f9c75dbbee598facc2ff6293956e1d9a18aff500f56604159ebd81f43104"
+              }
+            ]
+          },
+          {
+            "type": "directory",
+            "name": "构成",
+            "path": "设定/构成",
+            "characters": 2662,
+            "raw_characters": 2964,
+            "files": 2,
+            "children": [
+              {
+                "type": "directory",
+                "name": "教派",
+                "path": "设定/构成/教派",
+                "characters": 2662,
+                "raw_characters": 2964,
+                "files": 2,
+                "children": [
+                  {
+                    "type": "file",
+                    "name": "内蓝-基石.md",
+                    "path": "设定/构成/教派/内蓝-基石.md",
+                    "characters": 672,
+                    "raw_characters": 878,
+                    "files": 1,
+                    "sha256": "ba9a4201831cf71ed674e37f4236a00baaa5080ea0726694ba622f7a8a9251af"
+                  },
+                  {
+                    "type": "file",
+                    "name": "教派.md",
+                    "path": "设定/构成/教派/教派.md",
+                    "characters": 1990,
+                    "raw_characters": 2086,
+                    "files": 1,
+                    "sha256": "4a043a56034cbf6fc790c0a1363d87f9eb09d6b8d22cd8993d23d61ead0ede5e"
+                  }
+                ]
               }
             ]
           },
