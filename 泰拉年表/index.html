@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>泰拉年表 · 主线与活动剧情</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #101216; --surface: #171a20; --frozen: #1e232b; --grid: #252a32;
+      --line: #373e49; --rule: #59616c; --paper: #e5e6e8; --muted: #a4aab4;
+      --amber: #efbd60; --wax: #d7bc86; --range: #95b6ce;
+      --mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+      --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      --view-w: 100vw; --gutter: clamp(14px, 2.7vw, 44px);
+      --faction-w: 162px; --month-w: 232px; --sliver-w: 18px;
+      --year-w: clamp(132px, calc((var(--view-w) - var(--faction-w) - var(--gutter) * 2) / 8), 184px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-y: scroll; scrollbar-color: #5b626e var(--ink); }
+    body { margin: 0; background: var(--ink); color: var(--paper); font: 14px/1.55 var(--sans); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: inherit; text-underline-offset: .23em; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: -3px; }
+    [hidden] { display: none !important; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .sheet { width: max-content; min-width: 100%; }
+    /* 仅使用页面自身的双向滚动：外层不设 overflow，以免截断 sticky。 */
+    .band { position: sticky; left: 0; width: var(--view-w); padding-inline: var(--gutter); }
+    .masthead { background: #15181e; }
+    .imprint { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .09em; }
+    .imprint strong { color: var(--paper); font-weight: 600; }
+    .imprint-mark { display: inline-block; width: 13px; height: 10px; margin-right: 9px; background: var(--amber); clip-path: polygon(0 0, 100% 0, 100% 48%, 60% 100%, 0 100%); }
+    .cover { display: grid; grid-template-columns: 1fr minmax(310px, 40%); gap: 24px; align-items: stretch; padding: 23px 0 19px; }
+    .cover-label { margin: 0 0 4px; font-size: 11px; color: var(--amber); letter-spacing: .17em; }
+    h1 { margin: 0; font-size: clamp(42px, 5.1vw, 76px); line-height: 1.12; font-weight: 800; letter-spacing: -.045em; }
+    .subtitle { margin: 8px 0 0; color: #bfc4cd; font-size: 14px; letter-spacing: .09em; }
+    .coordinate { position: relative; display: grid; align-content: center; padding: 9px 16px 14px; border-left: 1px solid var(--rule); overflow: hidden; isolation: isolate; }
+    .coordinate::before { content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(90deg, #353d48 0 1px, transparent 1px 9px) left bottom / 100% 7px no-repeat, repeating-linear-gradient(90deg, transparent 0 39px, #242a33 39px 40px), repeating-linear-gradient(0deg, transparent 0 27px, #242a33 27px 28px); mask-image: linear-gradient(90deg, black 70%, transparent); }
+    .coordinate-label { color: var(--muted); font-size: 11px; letter-spacing: .14em; }
+    .coordinate-value { font: 650 clamp(29px, 4.2vw, 63px)/1.18 var(--mono); letter-spacing: -.085em; }
+    .metadata { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; min-height: 39px; border-top: 1px solid var(--line); font-size: 12px; padding-block: 6px; }
+    .metadata-label { margin-right: 7px; color: var(--muted); }
+    .sample { border: 1px solid #775f3c; padding: 0 6px; color: var(--wax); font-size: 11px; }
+    .workbench { border-top: 1px solid var(--rule); }
+    .desk { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 15px; }
+    .desk h2 { margin: 0; font-size: 18px; letter-spacing: .045em; }
+    .desk h2 span { padding-right: 9px; color: var(--amber); font: 500 13px var(--mono); }
+    .commands { display: flex; flex-wrap: wrap; gap: 5px; }
+    .command { min-height: 35px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); padding: 4px 10px; background: var(--surface); font-size: 12px; }
+    .command .mono { color: var(--amber); font-size: 15px; line-height: 1; }
+    .command:hover:not(:disabled) { background: var(--frozen); border-color: var(--rule); }
+    .command:disabled { cursor: default; color: var(--muted); opacity: .67; }
+    .guide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; margin-top: 6px; color: var(--muted); font-size: 12px; }
+    .guide p { margin: 0; }
+    .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; margin: 9px 0 9px; padding: 6px 0 0; border-top: 1px solid var(--grid); list-style: none; font-size: 11px; color: #c0c4cb; }
+    .legend li { display: inline-flex; gap: 6px; align-items: center; }
+    .legend li:first-child { color: var(--muted); letter-spacing: .12em; }
+    .key { width: 15px; height: 10px; display: inline-block; flex: none; border: 1px solid var(--rule); }
+    .key-faction { border: 0; background: linear-gradient(90deg,#80bde3 0 43%,transparent 43% 57%,#e89681 57%); }
+    .key-empty { border-color: var(--grid); background: #232832; }
+    .key-frame { border: 1px dashed var(--wax); }
+    .key-slim { width: 7px; background: repeating-linear-gradient(135deg, #424a55 0 1px, var(--surface) 1px 4px); }
+    .tag-visual { --tag-ink: #b9b3cb; --tag-wash: #242232; --tag-edge: solid; }
+    /* 新 tag：在数据注册表登记后，在这里按 ID 追加视觉规则即可。 */
+    .tag-visual[data-tag="time-uncertain"] { --tag-ink: var(--wax); --tag-wash: #30291e; --tag-edge: dashed; }
+    .tag-visual[data-tag="time-range"] { --tag-ink: var(--range); --tag-wash: #202d38; --tag-edge: double; }
+    .key.tag-visual { border: 0; border-left: 3px var(--tag-edge) var(--tag-ink); background: var(--tag-wash); }
+    .table-area { padding-inline: var(--gutter); }
+    table { table-layout: fixed; border-spacing: 0; margin: 0; }
+    col.faction-col { width: var(--faction-w); }
+    col.year-col { width: var(--year-w); }
+    col.month-col { width: var(--month-w); }
+    col.slim-col { width: var(--sliver-w); }
+    th, td { padding: 0; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); }
+    thead { position: sticky; top: 0; z-index: 5; text-align: left; }
+    thead th { background: var(--frozen); border-bottom-color: var(--line); }
+    .year-heading, .index-heading { border-top: 1px solid var(--rule); }
+    .index-heading { position: sticky; left: 0; z-index: 3; vertical-align: middle; border-left: 1px solid var(--line); border-right-color: var(--rule); padding: 6px 13px; }
+    .index-heading small { display: block; font: 10px var(--mono); letter-spacing: .14em; color: var(--muted); margin-bottom: 3px; }
+    .index-heading strong { font-size: 14px; }
+    .year-toggle { display: block; width: 100%; height: 48px; padding: 0; border: 0; text-align: left; background: transparent; }
+    .year-toggle:hover { background: #292e36; }
+    .year-toggle:focus-visible .year-caption { outline: 2px solid var(--amber); outline-offset: -2px; }
+    .year-caption { position: sticky; left: var(--faction-w); display: flex; width: min(100%, var(--year-w)); height: 100%; padding: 0 10px; justify-content: space-between; align-items: center; gap: 3px; }
+    .year-number { font: 650 22px/1 var(--mono); letter-spacing: -.06em; }
+    .year-switch { display: grid; place-items: center; background: var(--surface); border: 1px solid var(--rule); width: 19px; height: 19px; color: var(--paper); font: 16px/1 var(--mono); flex: none; }
+    .year-toggle[aria-expanded="true"] .year-switch { border-color: #917344; color: var(--amber); }
+    .year-heading.is-open { background: #232831; }
+    .year-heading.compact .year-caption { padding: 0 3px; flex-direction: column; justify-content: center; }
+    .year-heading.compact .year-number { font-size: 13px; letter-spacing: 0; }
+    .year-heading.compact .year-switch { width: 10px; height: 10px; font-size: 9px; }
+    .year-heading.micro .year-number { writing-mode: vertical-rl; font-size: 10px; }
+    .month-heading { height: 21px; font: 11px/1 var(--mono); color: #bec4cd; }
+    .month-heading.is-month { padding-inline: 8px; }
+    .month-heading.is-slim { text-align: center; font-size: 9px; background: #292e36; }
+    .month-ruler, .year-frame { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; }
+    .month-ruler { padding: 0 14px; margin: 0; }
+    .month-ruler span { display: grid; justify-items: center; min-width: 0; height: 15px; color: var(--muted); font-size: 8px; }
+    .month-ruler span::after { content: ""; display: block; width: 1px; height: 4px; background: var(--rule); align-self: end; }
+    .last-of-year { border-right-color: var(--line); }
+    tbody .faction-heading { position: sticky; left: 0; z-index: 2; background: var(--frozen); border-left: 1px solid var(--line); border-right-color: var(--rule); vertical-align: top; text-align: left; }
+    .faction-toggle { display: flex; align-items: center; width: 100%; min-height: 49px; padding: 0 10px 0 12px; gap: 7px; border: 0; text-align: left; background: transparent; }
+    .faction-index { font: 10px var(--mono); color: var(--muted); flex: none; }
+    .faction-swatch { width: 3px; height: 15px; background: var(--faction); flex: none; }
+    .faction-name { font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+    .faction-choice { margin-left: auto; color: var(--muted); font: 13px var(--mono); flex: none; }
+    .faction-toggle:hover { background: #2c323c; }
+    .is-selected .faction-heading { background: #30291d; }
+    .is-selected .faction-toggle { box-shadow: inset 3px 0 var(--amber); }
+    .is-selected .faction-choice, .is-selected .faction-index { color: var(--amber); }
+    .is-selected .faction-toggle:hover { background: #3a3021; }
+    .just-selected .faction-swatch { animation: register 180ms ease-out; }
+    @keyframes register { from { transform: scaleY(.25); opacity: .45; } to { transform: scaleY(1); opacity: 1; } }
+    tbody td { background: var(--surface); vertical-align: top; }
+    tbody tr:nth-child(even) td { background-color: #1a1d24; }
+    tbody tr.is-selected td { background-color: #211f1d; }
+    tbody tr.selection-end > * { border-bottom-color: #9e7b46; }
+    .year-cell { height: 50px; padding: 10px; }
+    .year-frame { position: relative; height: 29px; border: 1px solid var(--line); padding: 4px 3px; background: #15181d; }
+    .year-frame.is-empty { border-color: #282d35; }
+    .year-frame.is-uncertain { border-color: var(--wax); border-style: dashed; }
+    .year-frame.is-uncertain::after { content: ""; position: absolute; right: 0; top: 0; border-top: 6px solid var(--wax); border-left: 6px solid transparent; }
+    .month-bit { min-width: 0; background: #282e37; }
+    .month-bit.has-entry { background: var(--faction); }
+    .month-cell { padding: 6px; }
+    .month-cell.is-empty { padding-top: 18px; text-align: center; color: #7f8793; font: 11px var(--mono); }
+    .slim-cell { text-align: center; background-image: repeating-linear-gradient(135deg, transparent 0 5px, #ffffff09 5px 6px); }
+    .slim-cell span { display: block; margin: 18px auto 0; width: 3px; height: 10px; background: var(--faction); }
+    .no-months { padding: 0 9px; color: var(--muted); font-size: 10px; }
+    .stack { display: grid; gap: 5px; }
+    .record-wrap { position: relative; min-width: 0; }
+    .record { display: block; padding: 7px 8px 8px; border: 1px solid var(--line); border-left: 2px solid var(--faction); background: #1e232b; color: var(--paper); overflow-wrap: anywhere; }
+    .record.tagged { border-left: 3px var(--tag-edge) var(--tag-ink); background: var(--tag-wash); }
+    a.record { text-decoration: none; }
+    a.record:hover { border-top-color: var(--rule); border-right-color: var(--rule); border-bottom-color: var(--rule); }
+    a.record:hover .record-title, a.record:focus-visible .record-title { text-decoration: underline; }
+    .record-meta { display: flex; align-items: center; gap: 3px 6px; flex-wrap: wrap; margin-bottom: 3px; color: #b9bfc8; font-size: 10px; line-height: 1.35; }
+    .record-wrap.has-reader .record-meta { padding-right: 21px; }
+    .tag-seal { padding: 0 3px; border-left: 2px var(--tag-edge) var(--tag-ink); color: var(--tag-ink); }
+    .record-title, .record-summary { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+    .record-title { font-size: 13px; line-height: 1.35; -webkit-line-clamp: 2; }
+    .record-summary { margin: 3px 0 0; color: #c6c9d0; font-size: 12px; -webkit-line-clamp: 3; white-space: pre-line; }
+    .read-toggle { position: absolute; z-index: 1; top: 4px; right: 4px; padding: 0; width: 23px; height: 23px; border: 1px solid var(--rule); background: var(--ink); color: var(--paper); font-size: 11px; }
+    .read-toggle:hover, .read-toggle:focus-visible { color: var(--amber); border-color: var(--amber); }
+    .preview, .reader { border: 1px solid var(--rule); border-top: 2px solid var(--amber); background: #21252d; color: var(--paper); box-shadow: 0 6px 22px #0008; overflow-wrap: anywhere; }
+    .preview { position: fixed; z-index: 10; width: min(360px, calc(100% - 20px)); max-height: calc(100% - 20px); overflow: hidden; padding: 10px 12px; pointer-events: none; }
+    .preview-cropped::after { content: "使用卡片上的「阅」阅读全文"; position: absolute; bottom: 0; left: 0; right: 0; padding: 5px 12px; background: #101216; color: var(--amber); font-size: 11px; }
+    .reader { width: min(550px, calc(100% - 28px)); max-height: calc(100% - 28px); padding: 15px; }
+    .reader::backdrop { background: #000a; }
+    .reader-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .reader-head h2 { margin: 0; font-size: 13px; letter-spacing: .12em; }
+    .readout-title { display: block; }
+    .readout-summary { margin: 5px 0; white-space: pre-wrap; }
+    .readout-notes { border-top: 1px solid var(--line); margin: 8px 0 0; padding-top: 6px; color: #ddd1b9; font-size: 12px; white-space: pre-wrap; }
+    .foot { color: var(--muted); font-size: 11px; padding-block: 10px 15px; }
+    .foot > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 16px; }
+    .notice { margin: 0; padding: 12px; border: 1px solid var(--line); background: var(--surface); }
+    @media (max-width: 700px) {
+      :root { --faction-w: 112px; }
+      .cover { grid-template-columns: 1fr auto; gap: 10px; padding-block: 15px 13px; }
+      .coordinate { padding: 5px 7px 9px; }
+      .coordinate-value { font-size: 21px; }
+      .coordinate-label, .subtitle { font-size: 10px; letter-spacing: 0; }
+      h1 { font-size: clamp(28px, 8vw, 42px); }
+      .faction-toggle { padding-inline: 5px; gap: 4px; }
+      .faction-name { font-size: 12px; }
+      .index-heading { padding-inline: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .just-selected .faction-swatch { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="masthead band">
+      <div class="imprint">
+        <strong><span class="imprint-mark" aria-hidden="true"></span>舟尘设定集 / 时间档案</strong>
+        <span class="mono">ARKDUST&nbsp; / &nbsp;INDEX 01</span>
+      </div>
+      <div class="cover">
+        <div>
+          <p class="cover-label">泰拉历史 · 剧情索引</p>
+          <h1>泰拉年表</h1>
+          <p class="subtitle">主线与活动剧情 · 按阵营与泰拉历归档</p>
+        </div>
+        <div class="coordinate">
+          <span class="coordinate-label">记录跨度 / 泰拉历</span>
+          <strong class="coordinate-value" id="year-span">—</strong>
+        </div>
+      </div>
+      <div class="metadata">
+        <div><span class="metadata-label">数据来源</span><span id="source">—</span></div>
+        <div><span class="metadata-label" id="date-label">抓取时间</span><time id="fetched-at" class="mono">—</time></div>
+        <div><span class="metadata-label">归档统计</span><span id="stats">—</span></div>
+        <strong id="sample" class="sample" hidden>样例数据</strong>
+      </div>
+    </header>
+    <main>
+      <section aria-labelledby="grid-title">
+        <div class="workbench band">
+          <div class="desk">
+            <h2 id="grid-title"><span aria-hidden="true">01 /</span>阵营 × 年月</h2>
+            <div class="commands" role="group" aria-label="年表控制">
+              <button class="command" type="button" id="expand-all"><span class="mono" aria-hidden="true">＋</span> 全部展开</button>
+              <button class="command" type="button" id="collapse-all"><span class="mono" aria-hidden="true">−</span> 全部收起</button>
+              <button class="command" type="button" id="clear-selection"><span class="mono" aria-hidden="true">×</span> 清空选择</button>
+            </div>
+          </div>
+          <div class="guide" id="grid-guide">
+            <p>点击年份切换视图；点击阵营可多选置顶。横向滚动查看其余时间。</p>
+            <p id="view-status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <ul class="legend" id="legend" aria-label="图例"></ul>
+        </div>
+        <div class="table-area">
+          <table id="timeline" aria-labelledby="grid-title" aria-describedby="grid-guide"></table>
+        </div>
+        <div class="band" id="empty-band" hidden><p class="notice" id="notice"></p></div>
+      </section>
+    </main>
+    <footer class="foot band"><div class="mono"><span id="maintenance"></span><span id="cache-warning" hidden>当前浏览器不允许本地缓存，刷新后将重置视图。</span></div></footer>
+  </div>
+  <div class="preview" id="preview" aria-hidden="true" hidden></div>
+  <dialog class="reader" id="reader" aria-labelledby="reader-title">
+    <div class="reader-head"><h2 id="reader-title">剧情全文与时间批注</h2><form method="dialog"><button class="command" autofocus>关闭</button></form></div>
+    <div id="reader-content"></div>
+  </dialog>
+  <script src="./timeline-data.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const COLORS = new Map(Object.entries({
+        rhodes: "#80BDE3", yan: "#E89681", ursus: "#A9B9CF", victoria: "#BC9CDB",
+        kazimierz: "#D9B47A", leithanien: "#B1BF82", columbia: "#76C5BF", siracusa: "#D899AF",
+        laterano: "#E3DDAD", kjerag: "#8CA0E0", iberia: "#D89E61", aegir: "#77C2DB",
+        sargon: "#CAB98C", minos: "#B3A6ED", rim: "#9AC994", bolivar: "#D9939A",
+        kazdel: "#AD98A8", higashi: "#E2AE98", sami: "#91C8B2",
+      }));
+      const TYPES = new Map([["main", "主线"], ["sidestory", "SS"], ["storyset", "故事集"], ["roguelike", "集成战略"]]);
+      const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
+      const CACHE_KEY = "arkdust.terra-timeline.view.v1";
+      const U = "time-uncertain";
+      const $ = (id) => document.getElementById(id);
+      const array = (value) => Array.isArray(value) ? value : [];
+      const pad = (n) => String(n).padStart(2, "0");
+      const el = (type, cls, text) => {
+        const node = document.createElement(type);
+        if (cls) node.className = cls;
+        if (text != null) node.textContent = text;
+        return node;
+      };
+      const button = (cls) => { const node = el("button", cls); node.type = "button"; return node; };
+      const httpURL = (value) => {
+        if (typeof value !== "string") return null;
+        try {
+          const url = new URL(value);
+          return ["http:", "https:"].includes(url.protocol) ? url : null;
+        } catch { return null; }
+      };
+      function setLink(node, url) {
+        node.href = url.href;
+        node.target = "_blank";
+        node.rel = "noopener";
+      }
+
+      // 数据预处理：每个格子的 entry、每年的活跃月份、以及各月涉及的阵营。
+      function prepare(raw) {
+        const meta = raw?.meta ?? {};
+        const declared = [...new Set(array(meta.years).filter(Number.isSafeInteger))].sort((a, b) => a - b);
+        const dated = array(raw?.entries).filter((item) => Number.isSafeInteger(item?.year) && MONTHS.includes(item.month));
+        const years = declared.length === 2 && declared[1] - declared[0] < 200
+          ? Array.from({ length: declared[1] - declared[0] + 1 }, (_, i) => declared[0] + i)
+          : declared.length ? declared : [...new Set(dated.map((item) => item.year))].sort((a, b) => a - b);
+        const validYears = new Set(years);
+        const registry = new Map(array(raw?.tags).filter((tag) => tag?.id).map((tag) => [tag.id, tag]));
+        const activities = new Map(array(raw?.activities).filter((activity) => activity?.id).map((activity) => [activity.id, activity]));
+        const original = new Map();
+        for (const faction of array(raw?.factions)) {
+          if (faction?.id && !original.has(faction.id)) original.set(faction.id, { ...faction, serial: original.size + 1 });
+        }
+        const cells = new Map();
+        const coverage = new Map(years.map((year) => [year, new Map()]));
+        const usedActivities = new Set();
+        let count = 0;
+        for (const entry of dated) {
+          if (!original.has(entry.faction) || !validYears.has(entry.year)) continue;
+          if (!cells.has(entry.faction)) cells.set(entry.faction, new Map());
+          const byYear = cells.get(entry.faction);
+          if (!byYear.has(entry.year)) byYear.set(entry.year, { months: new Map(), uncertain: false, count: 0 });
+          const bucket = byYear.get(entry.year);
+          if (!bucket.months.has(entry.month)) bucket.months.set(entry.month, []);
+          bucket.months.get(entry.month).push(entry);
+          bucket.uncertain ||= array(entry.tags).includes(U);
+          bucket.count++;
+          const byMonth = coverage.get(entry.year);
+          if (!byMonth.has(entry.month)) byMonth.set(entry.month, new Set());
+          byMonth.get(entry.month).add(entry.faction);
+          if (entry.activity) usedActivities.add(entry.activity);
+          count++;
+        }
+        const factions = [...original.values()].filter((faction) => cells.has(faction.id));
+        return { meta, years, factions, registry, activities, cells, coverage, count, activityCount: usedActivities.size };
+      }
+
+      // 状态：缓存只保存 ID，并且每次加载都和当前数据取交集。
+      const data = prepare(window.TERRA_TIMELINE);
+      const table = $("timeline");
+      const preview = $("preview");
+      const reader = $("reader");
+      const state = { selected: new Set(), expandedYears: new Set() };
+      function readView() {
+        let saved;
+        try { saved = JSON.parse(localStorage.getItem(CACHE_KEY)); }
+        catch (error) { if (error.name !== "SyntaxError") $("cache-warning").hidden = false; }
+        const selected = new Set(array(saved?.selected));
+        const expanded = new Set(array(saved?.expandedYears));
+        state.selected = new Set(data.factions.map(({ id }) => id).filter((id) => selected.has(id)));
+        state.expandedYears = new Set(data.years.filter((year) => expanded.has(year)));
+      }
+      function writeView() {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ selected: [...state.selected], expandedYears: [...state.expandedYears] }));
+        } catch { $("cache-warning").hidden = false; }
+      }
+      function viewColumns() {
+        return data.years.map((year) => {
+          if (!state.expandedYears.has(year)) return { year, columns: [{ kind: "year" }] };
+          const coverage = data.coverage.get(year);
+          if (!coverage.size) return { year, open: true, columns: [{ kind: "blank" }] };
+          const columns = MONTHS.filter((month) => coverage.has(month)).map((month) => ({
+            month, kind: state.selected.size && ![...coverage.get(month)].some((id) => state.selected.has(id)) ? "slim" : "month",
+          }));
+          return { year, open: true, columns };
+        });
+      }
+
+      // 渲染：表头和内容共享同一份列模型；数据文本一律通过 textContent 写入。
+      function renderHeader() {
+        const { meta, years } = data;
+        if (years.length) {
+          const span = years.length === 1 ? String(years[0]) : `${years[0]}–${years.at(-1)}`;
+          $("year-span").textContent = span;
+          document.title = `泰拉年表 · 主线与活动剧情 ${span}`;
+        }
+        const url = httpURL(meta.source);
+        if (url) {
+          const link = el("a", "", url.hostname === "prts.wiki" ? "PRTS Wiki · 泰拉年表" : url.hostname);
+          setLink(link, url);
+          link.title = url.href;
+          $("source").replaceChildren(link);
+        } else if (meta.source) { $("source").textContent = meta.source; }
+        if (meta.fetchedAt) {
+          const date = new Date(meta.fetchedAt);
+          if (!Number.isNaN(date.valueOf())) {
+            $("fetched-at").dateTime = date.toISOString();
+            $("fetched-at").textContent = `${date.toISOString().slice(0, 16).replace("T", " ")} UTC`;
+          } else { $("fetched-at").textContent = meta.fetchedAt; }
+        }
+        if (meta.sample) $("date-label").textContent = "样例时间";
+        $("sample").hidden = !meta.sample;
+        $("maintenance").textContent = meta.maintenance || "舟尘设定集 · 非官方二创档案";
+        $("stats").textContent = `${data.count} 条剧情 / ${data.activityCount} 个活动 / ${data.factions.length} 个阵营`;
+        const legend = $("legend");
+        legend.append(el("li", "", "图例"));
+        function key(style, text, tag) {
+          const item = el("li");
+          const mark = el("span", `key ${style}`);
+          mark.setAttribute("aria-hidden", "true");
+          if (tag) { mark.dataset.tag = tag.id; item.title = tag.desc || tag.label; }
+          item.append(mark, document.createTextNode(text));
+          legend.append(item);
+        }
+        key("key-faction", "阵营色 · 当月有记录");
+        key("key-empty", "暗格 · 无记录");
+        key("key-frame", "虚线年框 · 含时间推定");
+        key("key-slim", "窄条 · 所选阵营无记录");
+        for (const tag of data.registry.values()) key("tag-visual", tag.label, tag);
+      }
+      function renderControls(columns) {
+        const { selected, expandedYears } = state;
+        const compressed = columns.reduce((sum, group) => sum + group.columns.filter((col) => col.kind === "slim").length, 0);
+        $("expand-all").disabled = !data.count || expandedYears.size === data.years.length;
+        $("collapse-all").disabled = !data.count || !expandedYears.size;
+        $("clear-selection").disabled = !selected.size;
+        $("view-status").textContent = `已选 ${selected.size} / ${data.factions.length} 阵营 · 展开 ${expandedYears.size} / ${data.years.length} 年${compressed ? ` · ${compressed} 月压缩` : ""}`;
+      }
+      function renderAxes(groups) {
+        const cols = [el("colgroup")];
+        cols[0].append(el("col", "faction-col"));
+        const head = el("thead"), top = el("tr"), sub = el("tr");
+        const origin = el("th", "index-heading");
+        origin.rowSpan = 2;
+        origin.append(el("small", "", "FACTION ↓"), el("strong", "", "阵营 / 泰拉历 →"));
+        top.append(origin);
+        const widths = { year: 0, month: 0, slim: 0 };
+        for (const { year, open, columns } of groups) {
+          const group = el("colgroup");
+          for (const { kind } of columns) {
+            const token = kind === "blank" ? "year" : kind;
+            widths[token]++;
+            group.append(el("col", `${token}-col`));
+          }
+          cols.push(group);
+          const onlySlim = columns.every(({ kind }) => kind === "slim");
+          const th = el("th", `year-heading last-of-year${open ? " is-open" : ""}${onlySlim && columns.length <= 5 ? " compact" : ""}${onlySlim && columns.length < 3 ? " micro" : ""}`);
+          th.id = `year-${year}`;
+          th.scope = "colgroup";
+          th.colSpan = columns.length;
+          const toggle = button("year-toggle");
+          const label = el("span", "year-caption");
+          const symbol = el("span", "year-switch", open ? "−" : "+");
+          symbol.setAttribute("aria-hidden", "true");
+          label.append(el("span", "year-number", year), symbol);
+          toggle.append(label);
+          toggle.dataset.year = year;
+          toggle.title = `${year} 年 · ${open ? "收起" : "展开"}`;
+          toggle.setAttribute("aria-label", `${year} 年`);
+          toggle.setAttribute("aria-expanded", String(Boolean(open)));
+          th.append(toggle);
+          top.append(th);
+          columns.forEach(({ kind, month }, i) => {
+            const m = el("th", `month-heading is-${kind}${i === columns.length - 1 ? " last-of-year" : ""}`);
+            m.scope = "col";
+            if (kind === "year") {
+              const ruler = el("div", "month-ruler");
+              ruler.setAttribute("aria-hidden", "true");
+              m.setAttribute("aria-label", "一月至十二月概览");
+              MONTHS.forEach((n) => ruler.append(el("span", "", [1, 6, 12].includes(n) ? pad(n) : "")));
+              m.append(ruler);
+            } else if (kind === "blank") {
+              m.classList.add("no-months");
+              m.textContent = "全年无记录";
+            } else {
+              m.id = `month-${year}-${month}`;
+              m.textContent = kind === "slim" ? pad(month) : `${pad(month)} 月`;
+              m.title = `${year} 年 ${month} 月${kind === "slim" ? " · 所选阵营无记录（已压缩）" : ""}`;
+              m.setAttribute("aria-label", m.title);
+            }
+            sub.append(m);
+          });
+        }
+        head.append(top, sub);
+        table.style.width = `calc(var(--faction-w) + ${widths.year} * var(--year-w) + ${widths.month} * var(--month-w) + ${widths.slim} * var(--sliver-w))`;
+        return [...cols, head];
+      }
+      function renderYearFrame(bucket, year) {
+        const frame = el("div", `year-frame${!bucket ? " is-empty" : ""}${bucket?.uncertain ? " is-uncertain" : ""}`);
+        const activeMonths = MONTHS.filter((month) => bucket?.months.has(month));
+        frame.title = activeMonths.length
+          ? `${year} 年 · ${activeMonths.join("、")} 月有记录，共 ${bucket.count} 条${bucket.uncertain ? " · 含时间推定" : ""}`
+          : `${year} 年 · 无记录`;
+        frame.setAttribute("role", "img");
+        frame.setAttribute("aria-label", frame.title);
+        for (const month of MONTHS) {
+          const count = bucket?.months.get(month)?.length ?? 0;
+          const bit = el("span", `month-bit${count ? " has-entry" : ""}`);
+          bit.title = `${year} 年 ${month} 月 · ${count ? `${count} 条记录` : "无记录"}`;
+          bit.setAttribute("aria-hidden", "true");
+          frame.append(bit);
+        }
+        return frame;
+      }
+      const recordInfo = new WeakMap();
+      function renderRecord(entry, records) {
+        const activity = data.activities.get(entry.activity);
+        const info = {
+          title: activity?.title || entry.activity || "未命名活动",
+          summary: entry.summary ?? "",
+          tags: [...new Set(array(entry.tags))].map((id) => data.registry.get(id) || { id, label: id }),
+          original: array(entry.timeOriginal).filter(Boolean), note: entry.placementNote,
+        };
+        const wrap = el("div", "record-wrap");
+        const url = httpURL(activity?.url);
+        const block = el(url ? "a" : "div", "record");
+        if (url) setLink(block, url);
+        const meta = el("span", "record-meta");
+        const type = TYPES.get(activity?.type);
+        if (type) meta.append(el("span", "", type));
+        if (url) {
+          const external = el("span", "", "↗");
+          external.setAttribute("aria-label", "在新窗口打开");
+          meta.append(external);
+        }
+        const primaryTag = info.tags.find((tag) => tag.id === U) ?? info.tags[0];
+        if (primaryTag) {
+          block.classList.add("tag-visual", "tagged");
+          block.dataset.tag = primaryTag.id;
+        }
+        for (const tag of info.tags) {
+          const seal = el("span", "tag-seal tag-visual", tag.label);
+          seal.dataset.tag = tag.id;
+          meta.append(seal);
+        }
+        block.append(meta, el("strong", "record-title", info.title), el("p", "record-summary", info.summary));
+        wrap.append(block);
+        recordInfo.set(block, info);
+        records.push(block);
+        return wrap;
+      }
+      function renderRows(groups, justSelected, records) {
+        const body = el("tbody");
+        const selected = data.factions.filter(({ id }) => state.selected.has(id));
+        const remaining = data.factions.filter(({ id }) => !state.selected.has(id));
+        [...selected, ...remaining].forEach((faction, index) => {
+          const active = state.selected.has(faction.id);
+          const row = el("tr", active ? "is-selected" : "");
+          row.dataset.faction = faction.id;
+          if (justSelected === faction.id) row.classList.add("just-selected");
+          if (remaining.length && index === selected.length - 1) row.classList.add("selection-end");
+          row.style.setProperty("--faction", COLORS.get(faction.id) || "#ABB5C6");
+          const heading = el("th", "faction-heading");
+          heading.scope = "row";
+          heading.id = `faction-${faction.serial}`;
+          const toggle = button("faction-toggle");
+          toggle.dataset.faction = faction.id;
+          toggle.setAttribute("aria-pressed", String(active));
+          toggle.setAttribute("aria-label", faction.name);
+          toggle.title = `${faction.name} · ${active ? "取消选择" : "选中并置顶"}`;
+          const serial = el("span", "faction-index", pad(faction.serial));
+          const swatch = el("span", "faction-swatch");
+          const choice = el("span", "faction-choice", active ? "✓" : "+");
+          for (const decoration of [serial, swatch, choice]) decoration.setAttribute("aria-hidden", "true");
+          toggle.append(serial, swatch, el("span", "faction-name", faction.name), choice);
+          heading.append(toggle);
+          row.append(heading);
+          const byYear = data.cells.get(faction.id);
+          for (const { year, columns } of groups) {
+            const bucket = byYear.get(year);
+            columns.forEach(({ kind, month }, i) => {
+              const cell = el("td");
+              cell.setAttribute("headers", `${heading.id} year-${year}${month ? ` month-${year}-${month}` : ""}`);
+              if (i === columns.length - 1) cell.classList.add("last-of-year");
+              const entries = bucket?.months.get(month) ?? [];
+              if (kind === "year") {
+                cell.classList.add("year-cell");
+                cell.append(renderYearFrame(bucket, year));
+              } else if (kind === "slim") {
+                cell.classList.add("slim-cell");
+                cell.title = `${year} 年 ${month} 月 · ${entries.length ? `${entries.length} 条记录` : "无记录"}（已压缩）`;
+                cell.setAttribute("aria-label", cell.title);
+                if (entries.length) cell.append(el("span"));
+              } else {
+                cell.classList.add("month-cell");
+                if (entries.length) {
+                  const stack = el("div", "stack");
+                  stack.append(...entries.map((entry) => renderRecord(entry, records)));
+                  cell.append(stack);
+                } else {
+                  cell.classList.add("is-empty");
+                  if (kind === "month") {
+                    cell.textContent = "·";
+                    cell.setAttribute("aria-label", "无记录");
+                  }
+                }
+              }
+              row.append(cell);
+            });
+          }
+          body.append(row);
+        });
+        return body;
+      }
+      function addRecordReaders(records) {
+        const annotated = records.filter((card) => {
+          const info = recordInfo.get(card);
+          return info.tags.length || info.note || info.original.length || [...card.querySelectorAll(".record-title, .record-summary")].some((part) => part.scrollHeight > part.clientHeight + 1);
+        });
+        for (const card of annotated) {
+          const info = recordInfo.get(card);
+          info.preview = true;
+          if (card.tagName !== "A") card.tabIndex = 0;
+          const control = button("read-toggle");
+          control.textContent = "阅";
+          control.title = "阅读全文与时间批注";
+          control.setAttribute("aria-label", `阅读《${info.title}》全文与时间批注`);
+          control.setAttribute("aria-haspopup", "dialog");
+          card.parentElement.classList.add("has-reader");
+          card.parentElement.append(control);
+        }
+      }
+      function render(justSelected) {
+        hidePreview();
+        const groups = viewColumns();
+        renderControls(groups);
+        table.hidden = !data.count;
+        $("empty-band").hidden = Boolean(data.count);
+        if (!data.count) {
+          $("notice").textContent = window.TERRA_TIMELINE ? "当前数据中没有可展示的剧情条目。" : "未加载到数据。请确认 timeline-data.js 与 index.html 在同一目录。";
+          return;
+        }
+        const records = [];
+        table.replaceChildren(...renderAxes(groups), renderRows(groups, justSelected, records));
+        addRecordReaders(records);
+      }
+
+      // 阅读面板：悬停/键盘聚焦不改变行高，「阅」按钮为触摸及长文本提供可滚动的全文。
+      function renderReadout(container, info) {
+        container.replaceChildren(el("strong", "readout-title", info.title), el("p", "readout-summary", info.summary));
+        const notes = [];
+        for (const tag of info.tags) notes.push(`${tag.label}${tag.desc ? `：${tag.desc}` : ""}`);
+        if (info.original.length) notes.push(`原文时间：${info.original.join("；")}`);
+        if (info.note) notes.push(`归档说明：${info.note}`);
+        if (notes.length) container.append(el("p", "readout-notes", notes.join("\n")));
+      }
+      let previewFor = null;
+      function hidePreview() { preview.hidden = true; previewFor = null; }
+      function showPreview(card) {
+        const info = recordInfo.get(card);
+        if (!info?.preview || reader.open || previewFor === card) return;
+        renderReadout(preview, info);
+        preview.hidden = false;
+        previewFor = card;
+        const v = document.documentElement;
+        const rect = card.getBoundingClientRect(), gap = 8;
+        const w = preview.offsetWidth, h = preview.offsetHeight;
+        const below = rect.bottom + gap, above = rect.top - h - gap;
+        const y = below + h <= v.clientHeight - gap ? below : above;
+        let x = Math.min(rect.left, v.clientWidth - w - gap);
+        let top = y;
+        if (y < gap) {
+          const side = rect.right + gap + w <= v.clientWidth - gap ? rect.right + gap : rect.left - w - gap;
+          if (side >= gap) { x = side; top = Math.min(rect.top, v.clientHeight - h - gap); }
+        }
+        preview.style.left = `${Math.max(gap, x)}px`;
+        preview.style.top = `${Math.max(gap, top)}px`;
+        preview.classList.toggle("preview-cropped", preview.scrollHeight > preview.clientHeight + 2);
+      }
+
+      // 原生聚焦只判断是否在视口内，不判断是否被冻结表头或阵营列盖住。
+      function revealFocusedRecord(target) {
+        requestAnimationFrame(() => {
+          if (document.activeElement !== target) return;
+          const card = target.closest(".record-wrap").querySelector(".record");
+          const rect = card.getBoundingClientRect();
+          const edge = table.querySelector(".index-heading").getBoundingClientRect();
+          const v = document.documentElement;
+          const left = Math.min(edge.right + 4, Math.max(0, v.clientWidth - 55));
+          const top = Math.max(4, edge.bottom + 4);
+          const dx = rect.left < left ? rect.left - left : Math.min(Math.max(0, rect.right - v.clientWidth + 4), rect.left - left);
+          const dy = rect.top < top ? rect.top - top : Math.min(Math.max(0, rect.bottom - v.clientHeight + 4), rect.top - top);
+          const show = () => { if (target === card && document.activeElement === card) showPreview(card); };
+          if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+            window.scrollBy(dx, dy);
+            requestAnimationFrame(show);
+          } else { show(); }
+        });
+      }
+
+      // 交互：事件委托；重渲染后恢复原控件的焦点，必要时使之回到可见范围。
+      function updateView(justSelected, focusQuery, adjust) {
+        writeView();
+        render(justSelected);
+        const next = focusQuery && table.querySelector(focusQuery);
+        if (next) {
+          const head = table.tHead.getBoundingClientRect();
+          const viewport = document.documentElement;
+          if (adjust === "row") {
+            const rect = next.getBoundingClientRect();
+            const top = Math.max(8, Math.min(head.bottom + 5, viewport.clientHeight - rect.height - 8));
+            if (rect.top < top || rect.bottom > viewport.clientHeight) window.scrollBy(0, rect.top - top);
+          } else if (adjust === "year") {
+            const rect = next.querySelector(".year-caption").getBoundingClientRect();
+            const left = table.querySelector(".index-heading").getBoundingClientRect().right;
+            if (rect.left < left - 1 || rect.right > viewport.clientWidth) window.scrollBy(rect.left - left, 0);
+          }
+          next.focus({ preventScroll: true });
+        }
+      }
+      function bindEvents() {
+        table.addEventListener("click", (event) => {
+          const target = event.target.closest("button");
+          if (!target) return;
+          if (target.matches(".read-toggle")) {
+            hidePreview();
+            renderReadout($("reader-content"), recordInfo.get(target.parentElement.querySelector(".record")));
+            reader.showModal();
+            return;
+          }
+          if (target.dataset.faction) {
+            const id = target.dataset.faction;
+            const active = !state.selected.has(id);
+            if (active) state.selected.add(id); else state.selected.delete(id);
+            updateView(active ? id : null, `button[data-faction="${CSS.escape(id)}"]`, "row");
+          } else if (target.dataset.year) {
+            const year = Number(target.dataset.year);
+            if (state.expandedYears.has(year)) state.expandedYears.delete(year); else state.expandedYears.add(year);
+            updateView(null, `button[data-year="${year}"]`, "year");
+          }
+        });
+        const wrapAt = (node) => node instanceof Element ? node.closest(".record-wrap") : null;
+        table.addEventListener("pointerover", (event) => {
+          const target = wrapAt(event.target);
+          if (event.pointerType !== "touch" && target && target !== wrapAt(event.relatedTarget)) showPreview(target.querySelector(".record"));
+        });
+        table.addEventListener("pointerout", (event) => {
+          const target = wrapAt(event.target);
+          if (target && target !== wrapAt(event.relatedTarget) && target.contains(previewFor)) hidePreview();
+        });
+        table.addEventListener("focusin", (event) => {
+          if (event.target.matches(":is(.record, .read-toggle):focus-visible")) revealFocusedRecord(event.target);
+        });
+        table.addEventListener("focusout", (event) => { if (event.target === previewFor) hidePreview(); });
+        window.addEventListener("scroll", hidePreview, { passive: true });
+        window.addEventListener("resize", () => { fitBands(); hidePreview(); });
+        document.addEventListener("keydown", (event) => { if (event.key === "Escape") hidePreview(); });
+        function command(id, action, fallback) {
+          const control = $(id);
+          control.addEventListener("click", () => {
+            const hadFocus = document.activeElement === control;
+            action();
+            updateView();
+            if (hadFocus && control.disabled) {
+              const next = fallback ? $(fallback) : table.querySelector(".faction-toggle");
+              next?.focus({ preventScroll: true });
+            }
+          });
+        }
+        command("expand-all", () => { state.expandedYears = new Set(data.years); }, "collapse-all");
+        command("collapse-all", () => state.expandedYears.clear(), "expand-all");
+        command("clear-selection", () => state.selected.clear());
+      }
+      function fitBands() {
+        document.documentElement.style.setProperty("--view-w", `${document.documentElement.clientWidth}px`);
+      }
+      fitBands();
+      readView();
+      renderHeader();
+      render();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
