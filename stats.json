@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "counter_version": 1,
-  "source_commit": "46732c3c678532490f0671720dfedf14b8eefd69",
+  "source_commit": "86b7593247780c31a8bb54aada655bb16e59cb0f",
   "source_mode": "tracked-working-tree",
   "working_tree_modified": false,
   "counting_policy": {
@@ -31,17 +31,17 @@
     "exclude": []
   },
   "totals": {
-    "characters": 84693,
-    "raw_characters": 92545,
-    "files": 13
+    "characters": 100432,
+    "raw_characters": 109195,
+    "files": 14
   },
   "tree": {
     "type": "directory",
     "name": "世界观文档",
     "path": "",
-    "characters": 84693,
-    "raw_characters": 92545,
-    "files": 13,
+    "characters": 100432,
+    "raw_characters": 109195,
+    "files": 14,
     "children": [
       {
         "type": "directory",
@@ -56,26 +56,26 @@
         "type": "directory",
         "name": "设定",
         "path": "设定",
-        "characters": 73110,
-        "raw_characters": 80393,
-        "files": 12,
+        "characters": 89840,
+        "raw_characters": 98071,
+        "files": 13,
         "children": [
           {
             "type": "directory",
             "name": "休谟与深度",
             "path": "设定/休谟与深度",
-            "characters": 41427,
-            "raw_characters": 46163,
+            "characters": 41424,
+            "raw_characters": 46159,
             "files": 5,
             "children": [
               {
                 "type": "file",
                 "name": "异常学.md",
                 "path": "设定/休谟与深度/异常学.md",
-                "characters": 9678,
-                "raw_characters": 10124,
+                "characters": 9675,
+                "raw_characters": 10120,
                 "files": 1,
-                "sha256": "b0a822ddbb52f9a8e5661e2e317cfd67ed01d9c3ce8ea9f780e175833b8a300c"
+                "sha256": "addde99cb5982b81d63ab26bfb5a2d63c701854303bb7d411de5d9f24e517c62"
               },
               {
                 "type": "file",
@@ -201,13 +201,32 @@
             ]
           },
           {
+            "type": "directory",
+            "name": "模因与语言",
+            "path": "设定/模因与语言",
+            "characters": 9005,
+            "raw_characters": 9636,
+            "files": 1,
+            "children": [
+              {
+                "type": "file",
+                "name": "模因与语言学概论：记忆，认知，表达.md",
+                "path": "设定/模因与语言/模因与语言学概论：记忆，认知，表达.md",
+                "characters": 9005,
+                "raw_characters": 9636,
+                "files": 1,
+                "sha256": "54f592581f88a7a999fcd84bffeda33ca743b1c46ad6b53d1bb5d4d534414197"
+              }
+            ]
+          },
+          {
             "type": "file",
             "name": "时间线.md",
             "path": "设定/时间线.md",
-            "characters": 3712,
-            "raw_characters": 3997,
+            "characters": 11440,
+            "raw_characters": 12043,
             "files": 1,
-            "sha256": "6f301845affdec8ba29c97c873fc4a00a4204111097318b20e538fef3becef13"
+            "sha256": "0367da715fd5b4468f6fe41bb4f471d4706d7cbd46328df16f0792496a7a61cf"
           },
           {
             "type": "file",
@@ -224,10 +243,10 @@
         "type": "file",
         "name": "Exile.md",
         "path": "Exile.md",
-        "characters": 11583,
-        "raw_characters": 12152,
+        "characters": 10592,
+        "raw_characters": 11124,
         "files": 1,
-        "sha256": "699f1c06d12af582f9637df720caa8483d84e9711cad073dbad2c371b5a0f303"
+        "sha256": "4364f93415ee9381dd88c623942fced07089cf1ecd34990c381473ee71b04551"
       }
     ]
   }
