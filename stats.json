@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "counter_version": 1,
-  "source_commit": "86b7593247780c31a8bb54aada655bb16e59cb0f",
+  "source_commit": "e10154341a6cd0f120932c4db3a3893a984acdcf",
   "source_mode": "tracked-working-tree",
   "working_tree_modified": false,
   "counting_policy": {
@@ -31,34 +31,64 @@
     "exclude": []
   },
   "totals": {
-    "characters": 100432,
-    "raw_characters": 109195,
-    "files": 14
+    "characters": 123099,
+    "raw_characters": 134837,
+    "files": 20
   },
   "tree": {
     "type": "directory",
     "name": "世界观文档",
     "path": "",
-    "characters": 100432,
-    "raw_characters": 109195,
-    "files": 14,
+    "characters": 123099,
+    "raw_characters": 134837,
+    "files": 20,
     "children": [
       {
         "type": "directory",
         "name": "剧情",
         "path": "剧情",
-        "characters": 0,
-        "raw_characters": 0,
-        "files": 0,
-        "children": []
+        "characters": 15736,
+        "raw_characters": 16635,
+        "files": 1,
+        "children": [
+          {
+            "type": "directory",
+            "name": "大纲",
+            "path": "剧情/大纲",
+            "characters": 15736,
+            "raw_characters": 16635,
+            "files": 1,
+            "children": [
+              {
+                "type": "directory",
+                "name": "时间线",
+                "path": "剧情/大纲/时间线",
+                "characters": 15736,
+                "raw_characters": 16635,
+                "files": 1,
+                "children": [
+                  {
+                    "type": "file",
+                    "name": "盘古.md",
+                    "path": "剧情/大纲/时间线/盘古.md",
+                    "characters": 15736,
+                    "raw_characters": 16635,
+                    "files": 1,
+                    "sha256": "080485544d6252ea9e91f90ae0e3440a1a853801a290d99a0bbe09e502c7a588"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "type": "directory",
         "name": "设定",
         "path": "设定",
-        "characters": 89840,
-        "raw_characters": 98071,
-        "files": 13,
+        "characters": 96771,
+        "raw_characters": 107078,
+        "files": 18,
         "children": [
           {
             "type": "directory",
@@ -117,8 +147,8 @@
           },
           {
             "type": "directory",
-            "name": "六权柄",
-            "path": "设定/六权柄",
+            "name": "八权柄",
+            "path": "设定/八权柄",
             "characters": 4021,
             "raw_characters": 4230,
             "files": 2,
@@ -126,7 +156,7 @@
               {
                 "type": "file",
                 "name": "余荫.md",
-                "path": "设定/六权柄/余荫.md",
+                "path": "设定/八权柄/余荫.md",
                 "characters": 2387,
                 "raw_characters": 2484,
                 "files": 1,
@@ -135,7 +165,7 @@
               {
                 "type": "file",
                 "name": "权能持存.md",
-                "path": "设定/六权柄/权能持存.md",
+                "path": "设定/八权柄/权能持存.md",
                 "characters": 1634,
                 "raw_characters": 1746,
                 "files": 1,
@@ -158,7 +188,7 @@
                 "characters": 19819,
                 "raw_characters": 21397,
                 "files": 1,
-                "sha256": "fa11f9c75dbbee598facc2ff6293956e1d9a18aff500f56604159ebd81f43104"
+                "sha256": "b51524d2eb14c7e3d1f1a69766b3d2d1b2107e510b95f8e727b9e40b352ac4d3"
               }
             ]
           },
@@ -204,18 +234,83 @@
             "type": "directory",
             "name": "模因与语言",
             "path": "设定/模因与语言",
-            "characters": 9005,
-            "raw_characters": 9636,
+            "characters": 9048,
+            "raw_characters": 9697,
             "files": 1,
             "children": [
               {
                 "type": "file",
                 "name": "模因与语言学概论：记忆，认知，表达.md",
                 "path": "设定/模因与语言/模因与语言学概论：记忆，认知，表达.md",
-                "characters": 9005,
-                "raw_characters": 9636,
+                "characters": 9048,
+                "raw_characters": 9697,
                 "files": 1,
-                "sha256": "54f592581f88a7a999fcd84bffeda33ca743b1c46ad6b53d1bb5d4d534414197"
+                "sha256": "b2f025ac578a1ce462eba73d5242772714034a266755a990e26fe82963ace989"
+              }
+            ]
+          },
+          {
+            "type": "directory",
+            "name": "独立词条",
+            "path": "设定/独立词条",
+            "characters": 4132,
+            "raw_characters": 4342,
+            "files": 2,
+            "children": [
+              {
+                "type": "file",
+                "name": "低语.md",
+                "path": "设定/独立词条/低语.md",
+                "characters": 2166,
+                "raw_characters": 2287,
+                "files": 1,
+                "sha256": "0df08e32fda420146d763e18b1b01ef2b10ca3bf4252a4c10ae0bfed5c8fe77f"
+              },
+              {
+                "type": "file",
+                "name": "概念聚类实体.md",
+                "path": "设定/独立词条/概念聚类实体.md",
+                "characters": 1966,
+                "raw_characters": 2055,
+                "files": 1,
+                "sha256": "4bca150eb3b430566369e71baf5ec2cd724bf9f8111d60bd81e5c286629e4629"
+              }
+            ]
+          },
+          {
+            "type": "directory",
+            "name": "规范与修正",
+            "path": "设定/规范与修正",
+            "characters": 6232,
+            "raw_characters": 8233,
+            "files": 3,
+            "children": [
+              {
+                "type": "file",
+                "name": "地区代号.md",
+                "path": "设定/规范与修正/地区代号.md",
+                "characters": 1788,
+                "raw_characters": 3421,
+                "files": 1,
+                "sha256": "cf8fc16bda4d3ec475750beb1f785a47004335663aa2584b23b44c35b7735b40"
+              },
+              {
+                "type": "file",
+                "name": "地点与行动.md",
+                "path": "设定/规范与修正/地点与行动.md",
+                "characters": 3717,
+                "raw_characters": 4057,
+                "files": 1,
+                "sha256": "200f1a83ac2b98081219a6a07fdda0b12a3631cbfaf6aeb371b3728710a1886e"
+              },
+              {
+                "type": "file",
+                "name": "锚定.md",
+                "path": "设定/规范与修正/锚定.md",
+                "characters": 727,
+                "raw_characters": 755,
+                "files": 1,
+                "sha256": "a00b3861e3cde9a16f8e00ba3e3f16ac808c5ac14403e6f183a4a7e35dc70906"
               }
             ]
           },
@@ -223,19 +318,19 @@
             "type": "file",
             "name": "时间线.md",
             "path": "设定/时间线.md",
-            "characters": 11440,
-            "raw_characters": 12043,
+            "characters": 7773,
+            "raw_characters": 8213,
             "files": 1,
-            "sha256": "0367da715fd5b4468f6fe41bb4f471d4706d7cbd46328df16f0792496a7a61cf"
+            "sha256": "38f5cfddf77aee590dda3f3c00d1c90d3e0ba5b050780f100e25a18512bde96b"
           },
           {
             "type": "file",
             "name": "演绎者.md",
             "path": "设定/演绎者.md",
-            "characters": 1469,
-            "raw_characters": 1642,
+            "characters": 1660,
+            "raw_characters": 1843,
             "files": 1,
-            "sha256": "7477314552fb752fb5fbbb9018c8ea2a20e6a90d6480173f18a697140ee03bdb"
+            "sha256": "c427084773321c78d59dcb2bbb9861cf15231ab71914788b2db8795f7a4cf2ff"
           }
         ]
       },
