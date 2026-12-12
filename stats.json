@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "counter_version": 1,
-  "source_commit": "e10154341a6cd0f120932c4db3a3893a984acdcf",
+  "source_commit": "3de282dd3e3320332f1b6161c5311d4d6ae0d7ed",
   "source_mode": "tracked-working-tree",
   "working_tree_modified": false,
   "counting_policy": {
@@ -31,50 +31,50 @@
     "exclude": []
   },
   "totals": {
-    "characters": 123099,
-    "raw_characters": 134837,
+    "characters": 130756,
+    "raw_characters": 142857,
     "files": 20
   },
   "tree": {
     "type": "directory",
     "name": "世界观文档",
     "path": "",
-    "characters": 123099,
-    "raw_characters": 134837,
+    "characters": 130756,
+    "raw_characters": 142857,
     "files": 20,
     "children": [
       {
         "type": "directory",
         "name": "剧情",
         "path": "剧情",
-        "characters": 15736,
-        "raw_characters": 16635,
+        "characters": 23195,
+        "raw_characters": 24426,
         "files": 1,
         "children": [
           {
             "type": "directory",
             "name": "大纲",
             "path": "剧情/大纲",
-            "characters": 15736,
-            "raw_characters": 16635,
+            "characters": 23195,
+            "raw_characters": 24426,
             "files": 1,
             "children": [
               {
                 "type": "directory",
                 "name": "时间线",
                 "path": "剧情/大纲/时间线",
-                "characters": 15736,
-                "raw_characters": 16635,
+                "characters": 23195,
+                "raw_characters": 24426,
                 "files": 1,
                 "children": [
                   {
                     "type": "file",
                     "name": "盘古.md",
                     "path": "剧情/大纲/时间线/盘古.md",
-                    "characters": 15736,
-                    "raw_characters": 16635,
+                    "characters": 23195,
+                    "raw_characters": 24426,
                     "files": 1,
-                    "sha256": "080485544d6252ea9e91f90ae0e3440a1a853801a290d99a0bbe09e502c7a588"
+                    "sha256": "72d5a1793671b2e72243db1e6252beffb91ae60368209df21636f9a0ab3ec909"
                   }
                 ]
               }
@@ -86,8 +86,8 @@
         "type": "directory",
         "name": "设定",
         "path": "设定",
-        "characters": 96771,
-        "raw_characters": 107078,
+        "characters": 96969,
+        "raw_characters": 107307,
         "files": 18,
         "children": [
           {
@@ -234,18 +234,18 @@
             "type": "directory",
             "name": "模因与语言",
             "path": "设定/模因与语言",
-            "characters": 9048,
-            "raw_characters": 9697,
+            "characters": 9083,
+            "raw_characters": 9732,
             "files": 1,
             "children": [
               {
                 "type": "file",
                 "name": "模因与语言学概论：记忆，认知，表达.md",
                 "path": "设定/模因与语言/模因与语言学概论：记忆，认知，表达.md",
-                "characters": 9048,
-                "raw_characters": 9697,
+                "characters": 9083,
+                "raw_characters": 9732,
                 "files": 1,
-                "sha256": "b2f025ac578a1ce462eba73d5242772714034a266755a990e26fe82963ace989"
+                "sha256": "c225ba166285398af3299410715c6cb0ca7e55a6676163dd5a40367d02c77d4b"
               }
             ]
           },
@@ -253,8 +253,8 @@
             "type": "directory",
             "name": "独立词条",
             "path": "设定/独立词条",
-            "characters": 4132,
-            "raw_characters": 4342,
+            "characters": 4295,
+            "raw_characters": 4536,
             "files": 2,
             "children": [
               {
@@ -270,10 +270,10 @@
                 "type": "file",
                 "name": "概念聚类实体.md",
                 "path": "设定/独立词条/概念聚类实体.md",
-                "characters": 1966,
-                "raw_characters": 2055,
+                "characters": 2129,
+                "raw_characters": 2249,
                 "files": 1,
-                "sha256": "4bca150eb3b430566369e71baf5ec2cd724bf9f8111d60bd81e5c286629e4629"
+                "sha256": "847764b5538f5dd68bdf00df5036dd1b8da7098c5bf93f60cbbff3eabeb72098"
               }
             ]
           },
