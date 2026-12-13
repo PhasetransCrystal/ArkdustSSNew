@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "counter_version": 1,
-  "source_commit": "3de282dd3e3320332f1b6161c5311d4d6ae0d7ed",
+  "source_commit": "32b1aac73f945e0353cc1bc75fa8a300747de594",
   "source_mode": "tracked-working-tree",
   "working_tree_modified": false,
   "counting_policy": {
@@ -31,50 +31,50 @@
     "exclude": []
   },
   "totals": {
-    "characters": 130756,
-    "raw_characters": 142857,
+    "characters": 134983,
+    "raw_characters": 147247,
     "files": 20
   },
   "tree": {
     "type": "directory",
     "name": "世界观文档",
     "path": "",
-    "characters": 130756,
-    "raw_characters": 142857,
+    "characters": 134983,
+    "raw_characters": 147247,
     "files": 20,
     "children": [
       {
         "type": "directory",
         "name": "剧情",
         "path": "剧情",
-        "characters": 23195,
-        "raw_characters": 24426,
+        "characters": 27422,
+        "raw_characters": 28816,
         "files": 1,
         "children": [
           {
             "type": "directory",
             "name": "大纲",
             "path": "剧情/大纲",
-            "characters": 23195,
-            "raw_characters": 24426,
+            "characters": 27422,
+            "raw_characters": 28816,
             "files": 1,
             "children": [
               {
                 "type": "directory",
                 "name": "时间线",
                 "path": "剧情/大纲/时间线",
-                "characters": 23195,
-                "raw_characters": 24426,
+                "characters": 27422,
+                "raw_characters": 28816,
                 "files": 1,
                 "children": [
                   {
                     "type": "file",
                     "name": "盘古.md",
                     "path": "剧情/大纲/时间线/盘古.md",
-                    "characters": 23195,
-                    "raw_characters": 24426,
+                    "characters": 27422,
+                    "raw_characters": 28816,
                     "files": 1,
-                    "sha256": "72d5a1793671b2e72243db1e6252beffb91ae60368209df21636f9a0ab3ec909"
+                    "sha256": "7a7c1b76c312826e1c40a802a934e65508f95b04f3bf0a804c208b0654905240"
                   }
                 ]
               }
